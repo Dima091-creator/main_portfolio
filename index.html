@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Frontend Разработчик</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --accent-color: #50e3c2;
+            --secondary-color: #ff6b6b;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-gradient: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --border-radius: 16px;
+            --transition-speed: 0.4s;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+            
+            /* Переменные для темной темы */
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #f8f9fa;
+            --header-bg: rgba(26, 26, 46, 0.95);
+            --footer-bg: #111111;
+            --section-bg: #ffffff;
+        }
+
+        .dark-theme {
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --card-bg: #1e1e1e;
+            --header-bg: rgba(18, 18, 18, 0.95);
+            --footer-bg: #000000;
+            --section-bg: #1a1a1a;
+            --card-gradient: linear-gradient(145deg, #2d2d2d 0%, #252525 100%);
+            --background-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-color);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s, width 0.3s, height 0.3s, background-color 0.3s;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-hover {
+            width: 40px !important;
+            height: 40px !important;
+            background-color: var(--accent-color) !important;
+            border-color: transparent !important;
+        }
+
+        /* Улучшенный прелоадер */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .loader-text {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Хедер с переключателем языка и темы */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.5s ease;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--accent-color);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: width var(--transition-speed) ease;
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        /* Контейнер для кнопок языка и темы */
+        .header-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Переключатель языка */
+        .language-switcher {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px;
+            backdrop-filter: blur(5px);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-color);
+            color: var(--dark-color);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Переключатель темы */
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 5px 10px;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-switcher:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .theme-icon {
+            color: white;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-switcher:hover .theme-icon {
+            transform: rotate(30deg);
+        }
+
+        .theme-text {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .theme-text {
+                display: inline;
+            }
+        }
+
+        /* Герой секция с анимациями */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--background-gradient);
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(80, 227, 194, 0.3);
+            z-index: -1;
+        }
+
+        .typed-text {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .typed-text::after {
+            content: "|";
+            animation: blink 1s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0; }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            background-color: white;
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--dark-color);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* Основные секции */
+        .section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: var(--section-bg);
+            transition: background-color 0.5s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--text-color);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Портфолио - улучшенные анимации карточек */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--card-gradient);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .dark-theme .project-card {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-color);
+        }
+
+        /* Анимация появления карточек с задержкой */
+        .project-card:nth-child(1) { transition-delay: 0.1s; }
+        .project-card:nth-child(2) { transition-delay: 0.2s; }
+        .project-card:nth-child(3) { transition-delay: 0.3s; }
+        .project-card:nth-child(4) { transition-delay: 0.4s; }
+        .project-card:nth-child(5) { transition-delay: 0.5s; }
+        .project-card:nth-child(6) { transition-delay: 0.6s; }
+        .project-card:nth-child(7) { transition-delay: 0.7s; }
+        .project-card:nth-child(8) { transition-delay: 0.8s; }
+        .project-card:nth-child(9) { transition-delay: 0.9s; }
+        .project-card:nth-child(10) { transition-delay: 1.0s; }
+
+        .project-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            background-color: #f5f5f5;
+        }
+
+        .dark-theme .project-image {
+            background-color: #2a2a2a;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-info {
+            padding: 1.8rem;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .project-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-color);
+            transition: width 0.4s ease;
+        }
+
+        .project-card:hover .project-title::after {
+            width: 100%;
+        }
+
+        .project-description {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            min-height: 48px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.8rem;
+        }
+
+        .tech-tag {
+            background-color: rgba(80, 227, 194, 0.15);
+            color: var(--text-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .tech-tag.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tech-tag:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(80, 227, 194, 0.3);
+        }
+
+        /* Анимация появления тегов с задержкой */
+        .tech-tag:nth-child(1) { transition-delay: 0.1s; }
+        .tech-tag:nth-child(2) { transition-delay: 0.2s; }
+        .tech-tag:nth-child(3) { transition-delay: 0.3s; }
+        .tech-tag:nth-child(4) { transition-delay: 0.4s; }
+        .tech-tag:nth-child(5) { transition-delay: 0.5s; }
+
+        .project-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .project-btn {
+            flex: 1;
+            padding: 0.9rem;
+            text-align: center;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .project-btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-demo {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-code {
+            background-color: var(--dark-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 26, 46, 0.3);
+        }
+
+        .project-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-demo:hover {
+            background-color: #3a7bc8;
+        }
+
+        .btn-code:hover {
+            background-color: #2a2a3e;
+        }
+
+        /* Бейдж для новых проектов */
+        .new-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+            animation: pulse-badge 2s infinite;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Контакты */
+        .contact {
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 5rem 2rem;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(80, 227, 194, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .contact-title {
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-title::after {
+            background-color: var(--accent-color);
+        }
+
+        .contact-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            width: 110px;
+            backdrop-filter: blur(5px);
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover .social-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .social-name {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--footer-bg);
+            color: #aaa;
+            text-align: center;
+            padding: 2rem 20px;
+            margin-top: 60px;
+            transition: background-color 0.5s ease;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+        }
+
+        /* Эффекты для появления элементов */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+                width: 100%;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            .section {
+                padding: 70px 20px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .project-buttons {
+                flex-direction: column;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .header-controls {
+                align-self: flex-end;
+                margin-top: -40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .header-controls {
+                margin-top: 0;
+                align-self: flex-start;
+            }
+            
+            .project-info {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Частицы на фоне -->
+    <div id="particles-js"></div>
+    
+    <!-- Кастомный курсор -->
+    <div id="cursor"></div>
+    
+    <!-- Прелоадер -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text" data-ru="ЗАГРУЗКА" data-en="LOADING">ЗАГРУЗКА</div>
+        </div>
+    </div>
+    
+    <!-- Навигация -->
+    <header>
+        <div class="header-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-code logo-icon"></i>
+                <span class="logo-text" data-ru="Мой Портфолио" data-en="My Portfolio">Мой Портфолио</span>
+            </a>
+            
+            <div class="nav-container">
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#home" class="nav-link" data-ru="Главная" data-en="Home">Главная</a></li>
+                        <li><a href="#projects" class="nav-link" data-ru="Проекты" data-en="Projects">Проекты</a></li>
+                        <li><a href="#new-projects" class="nav-link" data-ru="Новые" data-en="New">Новые</a></li>
+                        <li><a href="#contact" class="nav-link" data-ru="Контакты" data-en="Contact">Контакты</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Контейнер для кнопок языка и темы -->
+                <div class="header-controls">
+                    <!-- Переключатель языка -->
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="ru">RU</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                    
+                    <!-- Переключатель темы -->
+                    <div class="theme-switcher" id="themeToggle">
+                        <i class="fas fa-moon theme-icon" id="themeIcon"></i>
+                        <span class="theme-text" data-ru="Тема" data-en="Theme">Тема</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Герой секция -->
+    <section id="home" class="hero">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title reveal">
+                <span class="hero-text" data-ru="Моё творческое" data-en="My Creative">Моё творческое</span> 
+                <span class="highlight hero-text" data-ru="Портфолио" data-en="Portfolio">Портфолио</span>
+            </h1>
+            <p class="hero-subtitle reveal">
+                <span class="hero-text" data-ru="Демонстрация моих проектов как" data-en="Showcasing my projects as a">Демонстрация моих проектов как</span> 
+                <span class="typed-text"></span>
+            </p>
+            <p class="reveal hero-text" style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;" 
+               data-ru="Интерактивное портфолио с живыми демо и исходным кодом для каждого проекта."
+               data-en="Interactive portfolio with live demos and source code for each project.">
+                Интерактивное портфолио с живыми демо и исходным кодом для каждого проекта.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary reveal">
+                    <i class="fas fa-rocket"></i>
+                    <span class="btn-text" data-ru="Смотреть Проекты" data-en="View Projects">Смотреть Проекты</span>
+                </a>
+                <a href="#new-projects" class="btn btn-secondary reveal">
+                    <i class="fas fa-star"></i>
+                    <span class="btn-text" data-ru="Новые Проекты" data-en="New Projects">Новые Проекты</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+            <span class="scroll-text" data-ru="Прокрутите вниз" data-en="Scroll to explore">Прокрутите вниз</span>
+        </div>
+    </section>
+    
+    <!-- Основные проекты -->
+    <section id="projects" class="section projects">
+        <h2 class="section-title reveal">
+            <span class="section-text" data-ru="Все Проекты" data-en="All Projects">Все Проекты</span>
+        </h2>
+        <p class="section-subtitle reveal"
+           data-ru="Коллекция моих работ за последнее время. Каждый проект содержит ссылки на живое демо и исходный код."
+           data-en="Collection of my recent works. Each project includes live demo and source code links.">
+            Коллекция моих работ за последнее время. Каждый проект содержит ссылки на живое демо и исходный код.
+        </p>
+        
+        <!-- Проекты будут добавлены сюда через JavaScript -->
+        <div id="projects-grid" class="projects-grid"></div>
+    </section>
+    
+    <!-- Новые проекты -->
+    <section id="new-projects" class="section" style="background-color: var(--card-bg);">
+        <h2 class="section-title reveal">
+            <span class="section-text" data-ru="Новые Проекты" data-en="New Projects">Новые Проекты</span>
+        </h2>
+        <p class="section-subtitle reveal"
+           data-ru="Самые свежие работы с использованием современных технологий и подходов."
+           data-en="Latest works using modern technologies and approaches.">
+            Самые свежие работы с использованием современных технологий и подходов.
+        </p>
+        
+        <!-- Новые проекты будут добавлены сюда через JavaScript -->
+        <div id="new-projects-grid" class="projects-grid"></div>
+    </section>
+    
+    <!-- Контакты -->
+    <section id="contact" class="section">
+        <div class="contact">
+            <h2 class="section-title contact-title reveal">
+                <span class="contact-text" data-ru="Давайте Свяжемся" data-en="Let's Connect">Давайте Свяжемся</span>
+            </h2>
+            <p class="contact-subtitle reveal contact-text"
+               data-ru="Заинтересованы в сотрудничестве или хотите увидеть больше проектов?"
+               data-en="Interested in collaboration or want to see more projects?">
+                Заинтересованы в сотрудничестве или хотите увидеть больше проектов?
+            </p>
+            
+            <div class="hero-buttons reveal">
+                <a href="mailto:hello@example.com" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    <span class="btn-text" data-ru="Отправить Email" data-en="Send Email">Отправить Email</span>
+                </a>
+                <a href="#projects" class="btn btn-secondary">
+                    <i class="fas fa-code-branch"></i>
+                    <span class="btn-text" data-ru="Все Проекты" data-en="View All Projects">Все Проекты</span>
+                </a>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://github.com/dima091-creator" target="_blank" class="social-link">
+                    <i class="fab fa-github social-icon"></i>
+                    <span class="social-name">GitHub</span>
+                </a>
+                
+                <a href="https://codepen.io" target="_blank" class="social-link">
+                    <i class="fab fa-codepen social-icon"></i>
+                    <span class="social-name">CodePen</span>
+                </a>
+                
+                <a href="https://linkedin.com" target="_blank" class="social-link">
+                    <i class="fab fa-linkedin social-icon"></i>
+                    <span class="social-name">LinkedIn</span>
+                </a>
+                
+                <a href="https://twitter.com" target="_blank" class="social-link">
+                    <i class="fab fa-twitter social-icon"></i>
+                    <span class="social-name">Twitter</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Футер -->
+    <footer>
+        <p class="footer-text">
+            <span class="footer-text-content" data-ru="© 2024 Портфолио. Все анимации созданы на чистом HTML, CSS & JavaScript." 
+                  data-en="© 2024 Portfolio Showcase. All animations built with pure HTML, CSS & JavaScript.">
+                © 2024 Портфолио. Все анимации созданы на чистом HTML, CSS & JavaScript.
+            </span>
+        </p>
+        <p class="footer-text" style="margin-top: 10px; font-size: 0.85rem;">
+            <span class="footer-text-content" data-ru="Фреймворки и библиотеки для анимаций не использовались."
+                  data-en="No frameworks or libraries used for animations.">
+                Фреймворки и библиотеки для анимаций не использовались.
+            </span>
+        </p>
+    </footer>
+    
+    <!-- Скрипты -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Данные проектов на русском и английском с вашими проектами
+        const projectsData = {
+            ru: [
+                {
+                    title: "Ummiy",
+                    description: "Сайт с категориями еды, напитков и десертов. Разработан с использованием HTML, CSS и JS.",
+                    image: "./{6298DC18-7F7E-4DFB-BD29-3ECD861A29DB}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Restaran-menu/",
+                    codeUrl: "https://github.com/dima091-creator/Restaran-menu",
+                    isNew: false
+                },
+                {
+                    title: "Workit",
+                    description: "Проект Workit - современный веб-сайт с креативным дизайном.",
+                    image: "./{295AA1FB-0208-4E98-B955-1D59F09C2BF9}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/workit/",
+                    codeUrl: "https://github.com/dima091-creator/workit",
+                    isNew: false
+                },
+                {
+                    title: "Saas",
+                    description: "SAAS проект - программное обеспечение как услуга.",
+                    image: "./{6861BB3B-CBBD-471B-AEEE-727B51803023}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/saas-project-/",
+                    codeUrl: "https://github.com/dima091-creator/saas-project-",
+                    isNew: false
+                },
+                {
+                    title: "Figmaland",
+                    description: "Проект Figmaland с современным дизайном и интерфейсом.",
+                    image: "./{A1EC1EFA-CDCB-47D8-BB5A-ACD0F18FC661}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Figma-land-Project/",
+                    codeUrl: "https://github.com/dima091-creator/Figma-land-Project",
+                    isNew: false
+                },
+                {
+                    title: "Create X",
+                    description: "Проект Create X - образовательная платформа.",
+                    image: "./{70611588-2B3F-4AEB-BA94-48F783FD2D2E}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/project-create-x/",
+                    codeUrl: "https://github.com/dima091-creator/project-create-x",
+                    isNew: false
+                },
+                {
+                    title: "To do List",
+                    description: "Таск-борд для управления задачами и проектами.",
+                    image: "./{86885E82-AF71-480C-A986-BB5EDF1573BF}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Task-board/",
+                    codeUrl: "https://github.com/dima091-creator/Task-board",
+                    isNew: false
+                },
+                {
+                    title: "Dev.com",
+                    description: "Медиа уроки по веб-разработке на Dev.com.",
+                    image: "./{9D04C834-A76B-4D05-9B63-B84853BFC7AE}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/dev.com/",
+                    codeUrl: "https://github.com/dima091-creator/dev.com",
+                    isNew: false
+                },
+                {
+                    title: "Food Website",
+                    description: "Веб-сайт о еде с рецептами и гастрономическими статьями.",
+                    image: "./image.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Food-website/",
+                    codeUrl: "https://github.com/dima091-creator/Food-website",
+                    isNew: false
+                },
+                {
+                    title: "Tin dog",
+                    description: "Тренировочный веб-сайт Tin dog для изучения веб-технологий.",
+                    image: "./{35FDBF02-9B92-429E-AEFF-187C2FB903C5}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Tin-dog/",
+                    codeUrl: "https://github.com/dima091-creator/Tin-dog",
+                    isNew: false
+                },
+                {
+                    title: "Food Website (Dark Theme)",
+                    description: "Ресторанный сайт в темной теме с современным дизайном.",
+                    image: "./{470EBB26-BD71-4FB2-8C6C-274775C23646}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/FoodWebsite-DarkTheme/",
+                    codeUrl: "https://github.com/dima091-creator/FoodWebsite-DarkTheme",
+                    isNew: false
+                }
+            ],
+            en: [
+                {
+                    title: "Ummiy",
+                    description: "Website with food, drinks and desserts categories. Developed using HTML, CSS and JS.",
+                    image: "./{6298DC18-7F7E-4DFB-BD29-3ECD861A29DB}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Restaran-menu/",
+                    codeUrl: "https://github.com/dima091-creator/Restaran-menu",
+                    isNew: false
+                },
+                {
+                    title: "Workit",
+                    description: "Workit project - modern website with creative design.",
+                    image: "./{295AA1FB-0208-4E98-B955-1D59F09C2BF9}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/workit/",
+                    codeUrl: "https://github.com/dima091-creator/workit",
+                    isNew: false
+                },
+                {
+                    title: "Saas",
+                    description: "SAAS project - software as a service platform.",
+                    image: "./{6861BB3B-CBBD-471B-AEEE-727B51803023}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/saas-project-/",
+                    codeUrl: "https://github.com/dima091-creator/saas-project-",
+                    isNew: false
+                },
+                {
+                    title: "Figmaland",
+                    description: "Figmaland project with modern design and interface.",
+                    image: "./{A1EC1EFA-CDCB-47D8-BB5A-ACD0F18FC661}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Figma-land-Project/",
+                    codeUrl: "https://github.com/dima091-creator/Figma-land-Project",
+                    isNew: false
+                },
+                {
+                    title: "Create X",
+                    description: "Create X project - educational platform.",
+                    image: "./{70611588-2B3F-4AEB-BA94-48F783FD2D2E}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/project-create-x/",
+                    codeUrl: "https://github.com/dima091-creator/project-create-x",
+                    isNew: false
+                },
+                {
+                    title: "To do List",
+                    description: "Task board for managing tasks and projects.",
+                    image: "./{86885E82-AF71-480C-A986-BB5EDF1573BF}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Task-board/",
+                    codeUrl: "https://github.com/dima091-creator/Task-board",
+                    isNew: false
+                },
+                {
+                    title: "Dev.com",
+                    description: "Media lessons on web development at Dev.com.",
+                    image: "./{9D04C834-A76B-4D05-9B63-B84853BFC7AE}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/dev.com/",
+                    codeUrl: "https://github.com/dima091-creator/dev.com",
+                    isNew: false
+                },
+                {
+                    title: "Food Website",
+                    description: "Food website with recipes and gastronomic articles.",
+                    image: "./image.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Food-website/",
+                    codeUrl: "https://github.com/dima091-creator/Food-website",
+                    isNew: false
+                },
+                {
+                    title: "Tin dog",
+                    description: "Training website Tin dog for learning web technologies.",
+                    image: "./{35FDBF02-9B92-429E-AEFF-187C2FB903C5}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/Tin-dog/",
+                    codeUrl: "https://github.com/dima091-creator/Tin-dog",
+                    isNew: false
+                },
+                {
+                    title: "Food Website (Dark Theme)",
+                    description: "Restaurant website in dark theme with modern design.",
+                    image: "./{470EBB26-BD71-4FB2-8C6C-274775C23646}.png",
+                    technologies: ["HTML", "CSS", "JavaScript"],
+                    liveUrl: "https://dima091-creator.github.io/FoodWebsite-DarkTheme/",
+                    codeUrl: "https://github.com/dima091-creator/FoodWebsite-DarkTheme",
+                    isNew: false
+                }
+            ]
+        };
+
+        // Данные для новых проектов (ваши 4 лендинга)
+                // Данные для новых проектов (ваши 4 лендинга + 3 новых сайта)
+                const newProjectsData = {
+            ru: [
+                {
+                    title: "FitPro - Фитнес приложение",
+                    description: "Современный лендинг для фитнес-приложения с ИИ тренером, анимациями и адаптивным дизайном.",
+                    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+                    technologies: ["HTML", "CSS", "JavaScript", "Анимации"],
+                    liveUrl: "https://dima091-creator.github.io/fitnesspro/",
+                    codeUrl: "https://github.com/dima091-creator/fitnesspro",
+                    isNew: true
+                },
+                {
+                    title: "EduTech - Образовательная платформа",
+                    description: "Лендинг онлайн-школы с фильтрацией курсов, тарифами и интерактивными элементами.",
+                    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+                    technologies: ["HTML", "CSS", "JavaScript", "Grid Layout"],
+                    liveUrl: "https://dima091-creator.github.io/edutech_landingsite-for-my-portolio/",
+                    codeUrl: "https://github.com/dima091-creator/edutech_landingsite-for-my-portolio",
+                    isNew: true
+                },
+                {
+                    title: "Analytix - Бизнес аналитика",
+                    description: "Корпоративный лендинг для SaaS платформы аналитики с интерактивным дашбордом.",
+                    image: "analytix.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "UI/UX"],
+                    liveUrl: "https://dima091-creator.github.io/Analytixlandingsite/",
+                    codeUrl: "https://github.com/dima091-creator/Analytixlandingsite",
+                    isNew: true
+                },
+                {
+                    title: "PixelForge - Игровая студия",
+                    description: "Креативный лендинг игровой студии с пиксельной графикой и интерактивным персонажем.",
+                    image: "pixelforse.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "Графика"],
+                    liveUrl: "https://dima091-creator.github.io/pixelforge/",
+                    codeUrl: "https://github.com/dima091-creator/pixelforge",
+                    isNew: true
+                },
+                {
+                    title: "TaskFlow - Таск-менеджер",
+                    description: "Визуальный планировщик задач с перетаскиванием элементов, сроками и категориями. Создан с использованием чистого JavaScript.",
+                    image: "taskflow.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "Drag & Drop API"],
+                    liveUrl: "https://dima091-creator.github.io/taskflow/",
+                    codeUrl: "https://github.com/dima091-creator/taskflow",
+                    isNew: true
+                },
+                {
+                    title: "CoinTracker - Крипто-трекер",
+                    description: "Приложение для отслеживания курсов криптовалют с графиками, обновлением в реальном времени и избранным списком.",
+                    image: "cointracker.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "API", "Chart.js"],
+                    liveUrl: "https://dima091-creator.github.io/CoinTracker/",
+                    codeUrl: "https://github.com/dima091-creator/CoinTracker",
+                    isNew: true
+                },
+                {
+                    title: "CSS Generator - Генератор кода",
+                    description: "Инструмент для быстрой генерации CSS кода с предпросмотром, настройкой параметров и копированием результата.",
+                    image: "cssgenerator.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "Генератор"],
+                    liveUrl: "https://dima091-creator.github.io/cssgenerator/",
+                    codeUrl: "https://github.com/dima091-creator/cssgenerator",
+                    isNew: true
+                },
+                {
+                    title: "FocusTimer - Таймер продуктивности",
+                    description: "Умный таймер Pomodoro для управления временем. Включает различные режимы фокусировки, статистику и настройки.",
+                    image: "focustimer.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "LocalStorage", "Анимации"],
+                    liveUrl: "https://dima091-creator.github.io/FocusTimer/",
+                    codeUrl: "https://github.com/dima091-creator/FocusTimer",
+                    isNew: true
+                },
+                {
+                    title: "Developer Skill Tree - Дерево навыков",
+                    description: "Интерактивная система прокачки навыков разработчика. Нажмите на узлы, чтобы повысить уровень и открыть новые умения.",
+                    image: "devskilltree.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "Интерактивность"],
+                    liveUrl: "https://dima091-creator.github.io/Developer-Skill-Tre/",
+                    codeUrl: "https://github.com/dima091-creator/Developer-Skill-Tre",
+                    isNew: true
+                },
+                {
+                    title: "Example Portfolio - Пример портфолио",
+                    description: "Чистый и современный шаблон портфолио для веб-разработчика, демонстрирующий проекты, навыки и опыт.",
+                    image: "exampleportfolio.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "UI/UX Дизайн"],
+                    liveUrl: "https://dima091-creator.github.io/exampleportfolio/",
+                    codeUrl: "https://github.com/dima091-creator/exampleportfolio",
+                    isNew: true
+                }
+            ],
+            en: [
+                {
+                    title: "FitPro - Fitness App",
+                    description: "Modern landing page for fitness application with AI trainer, animations and responsive design.",
+                    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+                    technologies: ["HTML", "CSS", "JavaScript", "Animations"],
+                    liveUrl: "https://dima091-creator.github.io/fitnesspro/",
+                    codeUrl: "https://github.com/dima091-creator/fitnesspro",
+                    isNew: true
+                },
+                {
+                    title: "EduTech - Educational Platform",
+                    description: "Online school landing page with course filtering, pricing plans and interactive elements.",
+                    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80",
+                    technologies: ["HTML", "CSS", "JavaScript", "Grid Layout"],
+                    liveUrl: "https://dima091-creator.github.io/edutech_landingsite-for-my-portolio/",
+                    codeUrl: "https://github.com/dima091-creator/edutech_landingsite-for-my-portolio",
+                    isNew: true
+                },
+                {
+                    title: "Analytix - Business Analytics",
+                    description: "Corporate landing page for SaaS analytics platform with interactive dashboard.",
+                    image: "analytix.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "UI/UX"],
+                    liveUrl: "https://dima091-creator.github.io/Analytixlandingsite/",
+                    codeUrl: "https://github.com/dima091-creator/Analytixlandingsite",
+                    isNew: true
+                },
+                {
+                    title: "PixelForge - Game Studio",
+                    description: "Creative landing page for game studio with pixel graphics and interactive character.",
+                    image: "pixelforse.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "Graphics"],
+                    liveUrl: "https://dima091-creator.github.io/pixelforge/",
+                    codeUrl: "https://github.com/dima091-creator/pixelforge",
+                    isNew: true
+                },
+                {
+                    title: "TaskFlow - Task Manager",
+                    description: "Visual task planner with drag-and-drop, deadlines and categories. Built with vanilla JavaScript.",
+                    image: "taskflow.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "Drag & Drop API"],
+                    liveUrl: "https://dima091-creator.github.io/taskflow/",
+                    codeUrl: "https://github.com/dima091-creator/taskflow",
+                    isNew: true
+                },
+                {
+                    title: "CoinTracker - Crypto Tracker",
+                    description: "Application for tracking cryptocurrency prices with charts, real-time updates and favorites list.",
+                    image: "cointracker.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "API", "Chart.js"],
+                    liveUrl: "https://dima091-creator.github.io/CoinTracker/",
+                    codeUrl: "https://github.com/dima091-creator/CoinTracker",
+                    isNew: true
+                },
+                {
+                    title: "CSS Generator - Code Tool",
+                    description: "Tool for quick CSS code generation with preview, parameter tuning and result copying.",
+                    image: "cssgenerator.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "Generator"],
+                    liveUrl: "https://dima091-creator.github.io/cssgenerator/",
+                    codeUrl: "https://github.com/dima091-creator/cssgenerator",
+                    isNew: true
+                },
+                {
+                    title: "FocusTimer - Productivity Timer",
+                    description: "Smart Pomodoro timer for time management. Includes different focus modes, statistics, and settings.",
+                    image: "focustimer.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "LocalStorage", "Animations"],
+                    liveUrl: "https://dima091-creator.github.io/FocusTimer/",
+                    codeUrl: "https://github.com/dima091-creator/FocusTimer",
+                    isNew: true
+                },
+                {
+                    title: "Developer Skill Tree - Skills System",
+                    description: "Interactive developer skill progression system. Click on nodes to level up and unlock new abilities.",
+                    image: "devskilltree.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "Interactivity"],
+                    liveUrl: "https://dima091-creator.github.io/Developer-Skill-Tre/",
+                    codeUrl: "https://github.com/dima091-creator/Developer-Skill-Tre",
+                    isNew: true
+                },
+                {
+                    title: "Example Portfolio - Portfolio Template",
+                    description: "Clean and modern portfolio template for a web developer, showcasing projects, skills, and experience.",
+                    image: "exampleportfolio.png",
+                    technologies: ["HTML", "CSS", "JavaScript", "UI/UX Design"],
+                    liveUrl: "https://dima091-creator.github.io/exampleportfolio/",
+                    codeUrl: "https://github.com/dima091-creator/exampleportfolio",
+                    isNew: true
+                }
+            ]
+        };
+        // Тексты для печатающегося текста
+        const typedTexts = {
+            ru: ['Фронтенд Разработчик', 'Веб Аниматор', 'JavaScript Разработчик', 'Создатель UI'],
+            en: ['Frontend Developer', 'Web Animator', 'JavaScript Developer', 'UI Creator']
+        };
+    </script>
+    
+    <script>
+        // Основной JavaScript код
+        let currentLang = 'ru';
+        let currentTheme = 'light';
+        let typeWriterInterval;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Инициализация частиц на фоне
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: "#4a90e2" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.5, random: true },
+                        size: { value: 3, random: true },
+                        move: { enable: true, speed: 2, direction: "none", random: true }
+                    }
+                });
+            }
+            
+            // Загружаем тему из localStorage
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme) {
+                currentTheme = savedTheme;
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    updateThemeIcon('dark');
+                }
+            }
+            
+            // Прелоадер
+            const loader = document.getElementById('loader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    loader.style.visibility = 'hidden';
+                }, 1500);
+            });
+            
+            // Кастомный курсор
+            const cursor = document.getElementById('cursor');
+            document.addEventListener('mousemove', e => {
+                cursor.style.top = `${e.clientY}px`;
+                cursor.style.left = `${e.clientX}px`;
+            });
+            
+            document.querySelectorAll('a, button, .project-card').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.classList.add('cursor-hover');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('cursor-hover');
+                });
+            });
+            
+            // Анимация появления элементов при скролле
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            
+            revealElements.forEach(el => revealObserver.observe(el));
+            
+            // Отображение проектов
+            renderProjects();
+            renderNewProjects();
+            
+            // Плавная навигация
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект параллакса для фона
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.hero, .shape');
+                
+                parallaxElements.forEach(el => {
+                    if (el.classList.contains('hero')) {
+                        el.style.backgroundPositionY = `${scrolled * 0.5}px`;
+                    }
+                    if (el.classList.contains('shape')) {
+                        el.style.transform = `translateY(${scrolled * 0.1}px)`;
+                    }
+                });
+                
+                // Эффект изменения хедера при скролле
+                const header = document.querySelector('header');
+                if (scrolled > 100) {
+                    header.style.backgroundColor = currentTheme === 'dark' 
+                        ? 'rgba(18, 18, 18, 0.98)' 
+                        : 'rgba(26, 26, 46, 0.98)';
+                    header.style.padding = '0.7rem 2rem';
+                } else {
+                    header.style.backgroundColor = currentTheme === 'dark'
+                        ? 'rgba(18, 18, 18, 0.95)'
+                        : 'rgba(26, 26, 46, 0.95)';
+                    header.style.padding = '1rem 2rem';
+                }
+            });
+            
+            // Запуск анимации печатающегося текста
+            startTypingAnimation();
+            
+            // Переключатель языка
+            setupLanguageSwitcher();
+            
+            // Переключатель темы
+            setupThemeSwitcher();
+            
+            // Добавляем обработчик для изображений, чтобы показать заглушку при ошибке загрузки
+            document.addEventListener('error', function(e) {
+                if (e.target.tagName === 'IMG' && e.target.closest('.project-card')) {
+                    // Создаем SVG заглушку
+                    const svg = `
+                        <svg width="100%" height="100%" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100%" height="100%" fill="${currentTheme === 'dark' ? '#2a2a2a' : '#f5f5f5'}"/>
+                            <text x="50%" y="50%" text-anchor="middle" fill="${currentTheme === 'dark' ? '#666' : '#ccc'}" font-family="Arial, sans-serif" font-size="16">
+                                ${currentLang === 'ru' ? 'Изображение загружается...' : 'Loading image...'}
+                            </text>
+                            <text x="50%" y="60%" text-anchor="middle" fill="${currentTheme === 'dark' ? '#888' : '#aaa'}" font-family="Arial, sans-serif" font-size="12">
+                                ${e.target.alt}
+                            </text>
+                        </svg>
+                    `;
+                    
+                    // Конвертируем SVG в data URL
+                    const svgBlob = new Blob([svg], {type: 'image/svg+xml;charset=utf-8'});
+                    const svgUrl = URL.createObjectURL(svgBlob);
+                    e.target.src = svgUrl;
+                }
+            }, true);
+        });
+        
+        // Функция для отрисовки основных проектов
+        function renderProjects() {
+            const projectsGrid = document.getElementById('projects-grid');
+            if (!projectsGrid) return;
+            
+            // Очищаем контейнер
+            projectsGrid.innerHTML = '';
+            
+            const projects = projectsData[currentLang];
+            
+            // Фильтруем только старые проекты
+            const oldProjects = projects.filter(project => !project.isNew);
+            
+            oldProjects.forEach((project, index) => {
+                const projectCard = createProjectCard(project, index, false);
+                projectsGrid.appendChild(projectCard);
+            });
+        }
+        
+        // Функция для отрисовки новых проектов
+        function renderNewProjects() {
+            const newProjectsGrid = document.getElementById('new-projects-grid');
+            if (!newProjectsGrid) return;
+            
+            // Очищаем контейнер
+            newProjectsGrid.innerHTML = '';
+            
+            const newProjects = newProjectsData[currentLang];
+            
+            newProjects.forEach((project, index) => {
+                const projectCard = createProjectCard(project, index, true);
+                newProjectsGrid.appendChild(projectCard);
+            });
+        }
+        
+        // Функция для создания карточки проекта
+        function createProjectCard(project, index, isNew) {
+            const projectCard = document.createElement('div');
+            projectCard.className = 'project-card reveal';
+            projectCard.style.transitionDelay = `${index * 0.1}s`;
+            
+            // Создание тегов технологий
+            const techTags = project.technologies.map(tech => 
+                `<span class="tech-tag reveal">${tech}</span>`
+            ).join('');
+            
+            // Тексты кнопок в зависимости от языка
+            const demoText = currentLang === 'ru' ? 'Живое Демо' : 'Live Demo';
+            const codeText = currentLang === 'ru' ? 'Исходный Код' : 'Source Code';
+            const newBadgeText = currentLang === 'ru' ? 'НОВЫЙ' : 'NEW';
+            
+            // Создаем HTML карточки
+            projectCard.innerHTML = `
+                ${isNew ? `<div class="new-badge">${newBadgeText}</div>` : ''}
+                <div class="project-image">
+                    <img src="${project.image}" alt="${project.title}" loading="lazy" 
+                         onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjY2NjIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiPkltYWdlIG5vdCBmb3VuZDwvdGV4dD48dGV4dCB4PSI1MCUiIHk9IjYwJSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2FhYSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIj4ke3Byb2plY3QudGl0bGV9PC90ZXh0Pjwvc3ZnPg=='.replace('${project.title}', encodeURIComponent('${project.title}'))">
+                    <div class="project-overlay">
+                        <i class="fas fa-external-link-alt" style="color: white; font-size: 2.5rem;"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">${project.title}</h3>
+                    <p class="project-description">${project.description}</p>
+                    <div class="tech-tags">
+                        ${techTags}
+                    </div>
+                    <div class="project-buttons">
+                        <a href="${project.liveUrl}" target="_blank" class="project-btn btn-demo">
+                            <i class="fas fa-external-link-alt"></i> ${demoText}
+                        </a>
+                        <a href="${project.codeUrl}" target="_blank" class="project-btn btn-code">
+                            <i class="fab fa-github"></i> ${codeText}
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            // Анимация появления карточки
+            setTimeout(() => {
+                projectCard.classList.add('visible');
+                
+                // Анимация появления тегов технологий с задержкой
+                const tags = projectCard.querySelectorAll('.tech-tag');
+                tags.forEach((tag, i) => {
+                    setTimeout(() => {
+                        tag.classList.add('visible');
+                    }, 500 + (i * 100));
+                });
+            }, 300);
+            
+            // Наблюдатель для анимации появления карточки при скролле
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        cardObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cardObserver.observe(projectCard);
+            
+            return projectCard;
+        }
+        
+        // Функция для анимации печатающегося текста
+        function startTypingAnimation() {
+            const typedTextSpan = document.querySelector('.typed-text');
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typingSpeed = 100;
+            
+            function typeWriter() {
+                const currentText = typedTexts[currentLang][textIndex];
+                
+                if (isDeleting) {
+                    typedTextSpan.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                    typingSpeed = 50;
+                } else {
+                    typedTextSpan.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                    typingSpeed = 100;
+                }
+                
+                if (!isDeleting && charIndex === currentText.length) {
+                    isDeleting = true;
+                    typingSpeed = 1500;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % typedTexts[currentLang].length;
+                    typingSpeed = 500;
+                }
+                
+                typeWriterInterval = setTimeout(typeWriter, typingSpeed);
+            }
+            
+            // Очищаем предыдущий интервал если есть
+            if (typeWriterInterval) {
+                clearTimeout(typeWriterInterval);
+            }
+            
+            // Сбрасываем текст и начинаем заново
+            typedTextSpan.textContent = '';
+            textIndex = 0;
+            charIndex = 0;
+            isDeleting = false;
+            
+            // Запускаем анимацию
+            setTimeout(typeWriter, 1000);
+        }
+        
+        // Функция для переключения языка
+        function setupLanguageSwitcher() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            
+            langButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const lang = button.getAttribute('data-lang');
+                    
+                    // Если уже выбран этот язык, ничего не делаем
+                    if (lang === currentLang) return;
+                    
+                    // Обновляем активную кнопку
+                    langButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Меняем язык
+                    currentLang = lang;
+                    
+                    // Обновляем все тексты на странице
+                    updatePageLanguage();
+                    
+                    // Перерисовываем проекты
+                    renderProjects();
+                    renderNewProjects();
+                    
+                    // Перезапускаем анимацию печатающегося текста
+                    startTypingAnimation();
+                });
+            });
+        }
+        
+        // Функция для переключения темы
+        function setupThemeSwitcher() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            themeToggle.addEventListener('click', () => {
+                // Переключаем тему
+                if (currentTheme === 'light') {
+                    document.body.classList.add('dark-theme');
+                    currentTheme = 'dark';
+                    themeIcon.className = 'fas fa-sun theme-icon';
+                    updateThemeText('dark');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    currentTheme = 'light';
+                    themeIcon.className = 'fas fa-moon theme-icon';
+                    updateThemeText('light');
+                }
+                
+                // Сохраняем тему в localStorage
+                localStorage.setItem('portfolio-theme', currentTheme);
+                
+                // Обновляем цвета частиц для темной темы
+                updateParticlesColor();
+            });
+        }
+        
+        // Функция для обновления текста переключателя темы
+        function updateThemeText(theme) {
+            const themeTextElements = document.querySelectorAll('.theme-text');
+            themeTextElements.forEach(element => {
+                if (theme === 'dark') {
+                    element.setAttribute('data-ru', 'Светлая');
+                    element.setAttribute('data-en', 'Light');
+                    element.textContent = currentLang === 'ru' ? 'Светлая' : 'Light';
+                } else {
+                    element.setAttribute('data-ru', 'Тёмная');
+                    element.setAttribute('data-en', 'Dark');
+                    element.textContent = currentLang === 'ru' ? 'Тёмная' : 'Dark';
+                }
+            });
+        }
+        
+        // Функция для обновления иконки темы при загрузке
+        function updateThemeIcon(theme) {
+            const themeIcon = document.getElementById('themeIcon');
+            if (theme === 'dark') {
+                themeIcon.className = 'fas fa-sun theme-icon';
+                updateThemeText('dark');
+            } else {
+                themeIcon.className = 'fas fa-moon theme-icon';
+                updateThemeText('light');
+            }
+        }
+        
+        // Функция для обновления цвета частиц
+        function updateParticlesColor() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: currentTheme === 'dark' ? "#ffffff" : "#4a90e2" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.5, random: true },
+                        size: { value: 3, random: true },
+                        move: { enable: true, speed: 2, direction: "none", random: true }
+                    }
+                });
+            }
+        }
+        
+        // Функция для обновления текстов на странице
+        function updatePageLanguage() {
+            // Обновляем все элементы с data-атрибутами
+            document.querySelectorAll('[data-ru], [data-en]').forEach(element => {
+                if (element.hasAttribute(`data-${currentLang}`)) {
+                    const text = element.getAttribute(`data-${currentLang}`);
+                    
+                    // Для элементов с тегом <span> внутри (кнопки и т.д.)
+                    if (element.classList.contains('btn-text') || 
+                        element.classList.contains('hero-text') ||
+                        element.classList.contains('section-text') ||
+                        element.classList.contains('contact-text') ||
+                        element.classList.contains('footer-text-content') ||
+                        element.classList.contains('logo-text') ||
+                        element.classList.contains('scroll-text')) {
+                        element.textContent = text;
+                    } else {
+                        // Для обычных элементов
+                        element.textContent = text;
+                    }
+                }
+            });
+            
+            // Обновляем текст в прелоадере
+            const loaderText = document.querySelector('.loader-text');
+            if (loaderText) {
+                loaderText.textContent = currentLang === 'ru' ? 'ЗАГРУЗКА' : 'LOADING';
+            }
+            
+            // Обновляем текст темы
+            updateThemeText(currentTheme === 'dark' ? 'dark' : 'light');
+        }
+    </script>
+</body>
+</html>
